@@ -3,6 +3,7 @@ package model
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"github.com/zeromicro/go-zero/tools/goctl/model/sql/util"
@@ -95,16 +96,15 @@ func (m *InformationSchemaModel) FindColumns(db, table string) (*ColumnData, err
 		return nil, err
 	}
 
+	// 一次查出整张表的索引再按字段分组，避免每个字段单独查一次 STATISTICS
+	tableIndex, err := m.findTableIndex(db, table)
+	if err != nil {
+		return nil, err
+	}
+
 	var list []*Column
 	for _, item := range reply {
-		index, err := m.FindIndex(db, table, item.Name)
-		if err != nil {
-			if err != sqlx.ErrNotFound {
-				return nil, err
-			}
-			continue
-		}
-
+		index := tableIndex[strings.ToLower(item.Name)]
 		if len(index) > 0 {
 			for _, i := range index {
 				list = append(list, &Column{
@@ -140,6 +140,33 @@ func (m *InformationSchemaModel) FindIndex(db, table, column string) ([]*DbIndex
 	}
 
 	return reply, nil
+}
+
+// findTableIndex 查询整张表的索引，按字段名（小写，与 information_schema 不区分大小写的比较一致）分组；
+// 函数索引的 COLUMN_NAME 为 NULL，与原来按字段查询时一样不纳入
+func (m *InformationSchemaModel) findTableIndex(db, table string) (map[string][]*DbIndex, error) {
+	querySql := `SELECT s.COLUMN_NAME,s.INDEX_NAME,s.NON_UNIQUE,s.SEQ_IN_INDEX from  STATISTICS s  WHERE  s.TABLE_SCHEMA = ? and s.TABLE_NAME = ? and s.COLUMN_NAME IS NOT NULL`
+	var reply []*struct {
+		ColumnName string `db:"COLUMN_NAME"`
+		IndexName  string `db:"INDEX_NAME"`
+		NonUnique  int    `db:"NON_UNIQUE"`
+		SeqInIndex int    `db:"SEQ_IN_INDEX"`
+	}
+	err := m.conn.QueryRowsPartial(&reply, querySql, db, table)
+	if err != nil && err != sqlx.ErrNotFound {
+		return nil, err
+	}
+
+	indexMap := make(map[string][]*DbIndex)
+	for _, item := range reply {
+		key := strings.ToLower(item.ColumnName)
+		indexMap[key] = append(indexMap[key], &DbIndex{
+			IndexName:  item.IndexName,
+			NonUnique:  item.NonUnique,
+			SeqInIndex: item.SeqInIndex,
+		})
+	}
+	return indexMap, nil
 }
 
 // Convert converts column data into Table
