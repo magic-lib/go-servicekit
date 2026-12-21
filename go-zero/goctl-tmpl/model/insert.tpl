@@ -30,8 +30,8 @@ func (m *default{{.upperStartCamelObject}}Model) Insert(ctx context.Context, dat
 }
 
 func (m *default{{.upperStartCamelObject}}Model) InsertList(ctx context.Context, dataList []*{{.upperStartCamelObject}}, session ...sqlx.Session) (sql.Result,error) {
-	// 数据量过大时单条 SQL 会超出 max_allowed_packet 或占位符上限，按每批 500 条插入
-	const batchSize = 500
+	// 数据量过大时单条 SQL 会超出 max_allowed_packet 或占位符上限，按每批 300 条插入
+	const batchSize = 300
 
 	var oneSession sqlx.Session
 	if len(session) > 0 && session[0] != nil {
