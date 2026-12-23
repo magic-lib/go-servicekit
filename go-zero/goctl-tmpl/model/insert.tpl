@@ -32,6 +32,11 @@ func (m *default{{.upperStartCamelObject}}Model) Insert(ctx context.Context, dat
 func (m *default{{.upperStartCamelObject}}Model) InsertList(ctx context.Context, dataList []*{{.upperStartCamelObject}}, session ...sqlx.Session) (sql.Result,error) {
 	// 数据量过大时单条 SQL 会超出 max_allowed_packet 或占位符上限，按每批 300 条插入
 	const batchSize = 300
+	{{- $skipColumn := .data.PrimaryKey.Name.Source}}
+	{{- range .data.Fields}}{{if ne .Name.Source $.data.PrimaryKey.Name.Source}}{{$skipColumn = .Name.Source}}{{break}}{{end}}{{end}}
+	// 主键或唯一键冲突时把字段更新为自身，相当于跳过重复行，不影响其他行插入；
+	// 优先取非主键字段：自增主键更新为自身时，若同一条 SQL 内有重复行，MySQL 会报错 1869
+	const skipDuplicateSql = " ON DUPLICATE KEY UPDATE `{{$skipColumn}}`=`{{$skipColumn}}`"
 
 	var oneSession sqlx.Session
 	if len(session) > 0 && session[0] != nil {
@@ -46,7 +51,7 @@ func (m *default{{.upperStartCamelObject}}Model) InsertList(ctx context.Context,
 		if oneSession == nil {
 			oneSession = m.conn
 		}
-		return oneSession.ExecCtx(ctx, insertSql, insertData...)
+		return oneSession.ExecCtx(ctx, insertSql+skipDuplicateSql, insertData...)
 	}
 
 	batchInsert := func(ctx context.Context, sessionTemp sqlx.Session) (sql.Result, error) {
@@ -60,7 +65,7 @@ func (m *default{{.upperStartCamelObject}}Model) InsertList(ctx context.Context,
 			if err != nil {
 				return nil, fmt.Errorf("build insert sql for rows [%d, %d): %w", start, end, err)
 			}
-			ret, err := sessionTemp.ExecCtx(ctx, insertSql, insertData...)
+			ret, err := sessionTemp.ExecCtx(ctx, insertSql+skipDuplicateSql, insertData...)
 			if err != nil {
 				return nil, fmt.Errorf("insert rows [%d, %d): %w", start, end, err)
 			}
