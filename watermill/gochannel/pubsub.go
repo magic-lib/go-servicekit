@@ -18,7 +18,6 @@ type Channel struct {
 	clientMap           cmap.ConcurrentMap[string, *gochannel.GoChannel]
 	namespace           string
 	outputChannelBuffer int64
-	consumerGroup       string
 	handlers            cmap.ConcurrentMap[string, []comm.MessageHandler]
 	subsMu              sync.RWMutex
 	retryTimes          int
@@ -27,6 +26,7 @@ type Channel struct {
 
 func New() *Channel {
 	goChanTemp := new(Channel)
+	goChanTemp.clientMap = cmap.New[*gochannel.GoChannel]()
 	goChanTemp.handlers = cmap.New[[]comm.MessageHandler]()
 	goChanTemp.retryTimes = 3
 	return goChanTemp
@@ -50,11 +50,8 @@ func (g *Channel) WithErrorHandler(handler func(msg *message.Message) error) *Ch
 }
 
 func (g *Channel) getClient(namespace string) *gochannel.GoChannel {
-	if g.namespace == "" {
-		g.namespace = "default"
-	}
 	if namespace == "" {
-		namespace = g.consumerGroup
+		namespace = "default"
 	}
 
 	if sub, ok := g.clientMap.Get(namespace); ok {
