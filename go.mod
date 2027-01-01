@@ -11,8 +11,8 @@ require (
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-multierror v1.1.1
-	github.com/magic-lib/go-plat-cache v1.0.2026122401
-	github.com/magic-lib/go-plat-retry v1.0.2026122401
+	github.com/magic-lib/go-plat-cache v1.0.2027010101
+	github.com/magic-lib/go-plat-retry v1.0.2027010101
 	github.com/magic-lib/go-plat-utils v1.0.2027010101
 	github.com/orcaman/concurrent-map/v2 v2.0.1
 	github.com/samber/lo v1.53.0
@@ -31,7 +31,7 @@ require (
 	github.com/Masterminds/sprig/v3 v3.3.0 // indirect
 	github.com/Masterminds/squirrel v1.5.4 // indirect
 	github.com/PaesslerAG/gval v1.2.4 // indirect
-	github.com/VictoriaMetrics/fastcache v1.13.2 // indirect
+	github.com/VictoriaMetrics/fastcache v1.13.3 // indirect
 	github.com/andeya/ameda v1.5.3 // indirect
 	github.com/andeya/goutil v1.1.2 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
@@ -107,8 +107,8 @@ require (
 	github.com/lib/pq v1.10.9 // indirect
 	github.com/lithammer/shortuuid/v3 v3.0.7 // indirect
 	github.com/lqiz/expr v1.1.4 // indirect
-	github.com/magic-lib/go-plat-mysql v1.0.2026122403 // indirect
-	github.com/magic-lib/go-plat-startupcfg v1.0.2026122401 // indirect
+	github.com/magic-lib/go-plat-mysql v1.0.2027010101 // indirect
+	github.com/magic-lib/go-plat-startupcfg v1.0.2027010101 // indirect
 	github.com/mailru/easyjson v0.7.7 // indirect
 	github.com/marspere/goencrypt v1.0.7 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
@@ -167,7 +167,7 @@ require (
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/xeipuuv/gojsonpointer v0.0.0-20190905194746-02993c407bfb // indirect
-	go.etcd.io/bbolt v1.4.0 // indirect
+	go.etcd.io/bbolt v1.4.3 // indirect
 	go.etcd.io/etcd/api/v3 v3.5.21 // indirect
 	go.etcd.io/etcd/client/pkg/v3 v3.5.21 // indirect
 	go.etcd.io/etcd/client/v3 v3.5.21 // indirect
