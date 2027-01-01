@@ -1,13 +1,13 @@
 module github.com/magic-lib/go-servicekit/consul
 
-go 1.24.3
+go 1.24.4
 
 require (
 	github.com/hashicorp/consul/api v1.32.1
 	github.com/hashicorp/go-multierror v1.1.1
-	github.com/magic-lib/go-plat-utils v1.0.2026122402
+	github.com/magic-lib/go-plat-utils v1.0.2027010101
 	github.com/orcaman/concurrent-map/v2 v2.0.1
-	github.com/samber/lo v1.52.0
+	github.com/samber/lo v1.53.0
 )
 
 require (
@@ -32,22 +32,21 @@ require (
 	github.com/mitchellh/go-homedir v1.1.0 // indirect
 	github.com/mitchellh/mapstructure v1.5.0 // indirect
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
-	github.com/modern-go/reflect2 v1.0.2 // indirect
-	github.com/panjf2000/ants/v2 v2.11.2 // indirect
+	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
+	github.com/panjf2000/ants/v2 v2.12.1 // indirect
 	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
-	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
-	github.com/petermattis/goid v0.0.0-20260820044319-269ab09b5261 // indirect
+	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+	github.com/petermattis/goid v0.0.0-20261228125931-fce0e5ba4d8e // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
-	github.com/shopspring/decimal v1.4.0 // indirect
+	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/sourcegraph/conc v0.3.0 // indirect
-	github.com/spf13/cast v1.10.0 // indirect
-	github.com/timandy/routine v1.1.5 // indirect
+	github.com/spf13/cast v1.11.0 // indirect
+	github.com/timandy/routine v1.1.6 // indirect
 	github.com/ucarion/jcs v0.1.2 // indirect
-	github.com/viant/toolbox v0.37.0 // indirect
-	github.com/viant/xreflect v0.0.0-20230303201326-f50afb0feb0d // indirect
-	github.com/viant/xunsafe v0.10.3 // indirect
-	github.com/zeromicro/go-zero v1.9.2 // indirect
+	github.com/viant/toolbox v0.39.0 // indirect
+	github.com/viant/xunsafe v0.11.1 // indirect
+	github.com/zeromicro/go-zero v1.10.3 // indirect
 	go.uber.org/automaxprocs v1.6.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	golang.org/x/exp v0.0.0-20250305212735-054e65f0b394 // indirect
@@ -55,8 +54,8 @@ require (
 	golang.org/x/sys v0.41.0 // indirect
 	golang.org/x/text v0.34.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260209200024-4cfbd4190f57 // indirect
-	google.golang.org/grpc v1.79.1 // indirect
-	google.golang.org/protobuf v1.36.11 // indirect
+	google.golang.org/grpc v1.80.0 // indirect
+	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
